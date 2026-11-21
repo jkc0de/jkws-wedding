@@ -34,7 +34,21 @@ const dateFormat = new Intl.DateTimeFormat("en-MY", {
   timeZone: "Asia/Kuala_Lumpur",
 });
 
-type Props = { searchParams: Promise<{ q?: string | string[] }> };
+type Props = { searchParams: Promise<{ q?: string | string[]; side?: string | string[] }> };
+
+const sideFilters = [
+  { value: "", label: "All" },
+  { value: "bride", label: "Bride's side" },
+  { value: "groom", label: "Groom's side" },
+] as const;
+
+function adminHref(query: string, side: string) {
+  const params = new URLSearchParams();
+  if (query) params.set("q", query);
+  if (side) params.set("side", side);
+  const qs = params.toString();
+  return qs ? `/admin?${qs}` : "/admin";
+}
 
 function matches(r: Rsvp, q: string) {
   const hay = [r.fullName, r.side, ...r.guests, r.dietary, r.message].join(" ").toLowerCase();
@@ -66,8 +80,10 @@ export default async function AdminPage({ searchParams }: Props) {
     );
   }
 
-  const { q: rawQ } = await searchParams;
+  const { q: rawQ, side: rawSide } = await searchParams;
   const query = (Array.isArray(rawQ) ? rawQ[0] : rawQ)?.trim().toLowerCase() ?? "";
+  const sideParam = Array.isArray(rawSide) ? rawSide[0] : rawSide;
+  const side = sideParam === "bride" || sideParam === "groom" ? sideParam : "";
   const host = databaseHost();
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
@@ -86,7 +102,8 @@ export default async function AdminPage({ searchParams }: Props) {
   const totalSeats = accepting.reduce((sum, r) => sum + r.guestCount, 0);
   const seatsFor = (side: Rsvp["side"]) =>
     accepting.filter((r) => r.side === side).reduce((sum, r) => sum + r.guestCount, 0);
-  const rsvps = query ? all.filter((r) => matches(r, query)) : all;
+  const rsvps = all.filter((r) => (!side || r.side === side) && (!query || matches(r, query)));
+  const filtered = Boolean(query || side);
 
   return (
     <Shell>
@@ -151,13 +168,15 @@ export default async function AdminPage({ searchParams }: Props) {
         <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <CardTitle className="font-serif text-2xl font-light">
             Responses
-            {query ? (
+            {filtered ? (
               <span className="ml-2 text-base text-muted-foreground">
-                {rsvps.length} of {all.length} match &ldquo;{query}&rdquo;
+                {rsvps.length} of {all.length}
+                {query ? <> match &ldquo;{query}&rdquo;</> : " shown"}
               </span>
             ) : null}
           </CardTitle>
           <form method="get" className="flex w-full gap-2 sm:w-auto">
+            {side ? <input type="hidden" name="side" value={side} /> : null}
             <div className="relative flex-1 sm:w-64">
               <SearchIcon className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input name="q" defaultValue={query} placeholder="Search names, notes" className="pl-8" />
@@ -165,7 +184,7 @@ export default async function AdminPage({ searchParams }: Props) {
             <Button type="submit" variant="outline" className="rounded-full">
               Search
             </Button>
-            {query ? (
+            {filtered ? (
               <Button asChild variant="ghost" className="rounded-full">
                 <a href="/admin">Clear</a>
               </Button>
@@ -173,10 +192,25 @@ export default async function AdminPage({ searchParams }: Props) {
           </form>
         </CardHeader>
         <CardContent className="px-0">
+          <div className="flex flex-wrap gap-2 px-6 pb-4">
+            {sideFilters.map((f) => (
+              <Button
+                key={f.value || "all"}
+                asChild
+                size="sm"
+                variant={side === f.value ? "default" : "outline"}
+                className="rounded-full"
+              >
+                <a href={adminHref(query, f.value)} aria-current={side === f.value ? "page" : undefined}>
+                  {f.label}
+                </a>
+              </Button>
+            ))}
+          </div>
           {rsvps.length === 0 ? (
             <p className="px-6 py-10 text-center text-sm text-muted-foreground">
-              {query
-                ? "No responses match that search."
+              {filtered
+                ? "No responses match these filters."
                 : "No RSVPs yet. Use Add RSVP for replies you receive outside the website."}
             </p>
           ) : (
