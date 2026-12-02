@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { DatabaseIcon, DownloadIcon, LogOutIcon, SearchIcon, TriangleAlertIcon } from "lucide-react";
+import Link from "next/link";
+import { ArmchairIcon, DatabaseIcon, DownloadIcon, LogOutIcon, SearchIcon, TriangleAlertIcon } from "lucide-react";
 import { isAdmin, isAdminConfigured } from "@/lib/admin-auth";
 import { databaseHost, getRsvpStore } from "@/lib/rsvp/store";
 import type { Rsvp } from "@/lib/rsvp/schema";
@@ -125,6 +126,12 @@ export default async function AdminPage({ searchParams }: Props) {
         </div>
         <div className="flex flex-wrap gap-2">
           <RsvpEditor />
+          <Button asChild variant="outline" className="rounded-full">
+            <Link href="/admin/table">
+              <ArmchairIcon className="size-4" />
+              Seating
+            </Link>
+          </Button>
           <Button asChild variant="outline" className="rounded-full">
             <a href="/admin/export">
               <DownloadIcon className="size-4" />

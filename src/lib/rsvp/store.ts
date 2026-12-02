@@ -30,10 +30,7 @@ export class DuplicateNameError extends Error {
   }
 }
 
-/** Normalised key used to detect a resubmission by the same guest. */
-export function nameKey(name: string) {
-  return name.trim().toLowerCase().replace(/\s+/g, " ");
-}
+export { nameKey } from "./name-key";
 
 /** Seats taken by this RSVP: zero if declining. */
 export function toGuestCount(data: Pick<RsvpData, "guests" | "attendance">) {

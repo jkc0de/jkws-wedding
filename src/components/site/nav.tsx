@@ -11,7 +11,7 @@ const links = [
 
 export function Nav() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur">
+    <header className="sticky top-0 z-40 print:hidden border-b border-border/60 bg-background/80 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
         <FlagLink href="/" aria-label="Home" className="flex items-center">
           <Image src="/logo.png" alt="S & J monogram" width={320} height={480} priority unoptimized className="h-10 w-auto" />

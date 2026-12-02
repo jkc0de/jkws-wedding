@@ -16,7 +16,7 @@ type Row = {
 
 const globalForSql = globalThis as unknown as { __weddingSql?: Sql; __weddingSchema?: Promise<void> };
 
-function getSql(url: string): Sql {
+export function getSql(url: string): Sql {
   // Reuse one pool across hot reloads and serverless invocations.
   globalForSql.__weddingSql ??= postgres(url, { max: 5, prepare: false, idle_timeout: 20, connect_timeout: 10 });
   return globalForSql.__weddingSql;
