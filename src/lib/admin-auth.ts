@@ -5,13 +5,21 @@ const COOKIE = "wedding_admin";
 const MIN_PASSWORD_LENGTH = 8;
 const SESSION_DAYS = 30;
 
-function secret() {
-  return process.env.ADMIN_PASSWORD ?? "";
+/** Every password that can sign in: ADMIN_PASSWORD plus an optional ADMIN_PASSWORD_2. */
+function passwords() {
+  return [process.env.ADMIN_PASSWORD, process.env.ADMIN_PASSWORD_2].filter(
+    (p): p is string => typeof p === "string" && p.length >= MIN_PASSWORD_LENGTH,
+  );
 }
 
-/** Admin is only available once ADMIN_PASSWORD is set to something sensible. */
+/** Signing key for sessions, so changing any password signs everyone out. */
+function secret() {
+  return passwords().join("\n");
+}
+
+/** Admin is only available once a password is set to something sensible. */
 export function isAdminConfigured() {
-  return secret().length >= MIN_PASSWORD_LENGTH;
+  return passwords().length > 0;
 }
 
 function sign(expiresAt: number) {
@@ -25,12 +33,13 @@ function safeEqual(a: string, b: string) {
 }
 
 export function checkPassword(password: string) {
-  return isAdminConfigured() && safeEqual(password, secret());
+  // Check every password, so timing doesn't reveal which one matched.
+  return passwords().reduce((ok, p) => safeEqual(password, p) || ok, false);
 }
 
 /**
  * Session cookie is `<expiry>.<hmac>`: it expires on its own, and changing
- * ADMIN_PASSWORD invalidates every existing session.
+ * either admin password invalidates every existing session.
  */
 export async function isAdmin() {
   if (!isAdminConfigured()) return false;

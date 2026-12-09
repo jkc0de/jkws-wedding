@@ -42,7 +42,7 @@ Everything lives in the components, no CMS:
 
 1. Copy `.env.example` to `.env.local` and fill it in.
 2. Create a Postgres database (Neon and Supabase both have free tiers) and set `DATABASE_URL`. The `rsvps` table is created on first use.
-3. Set `ADMIN_PASSWORD` to view responses at `/admin`.
+3. Set `ADMIN_PASSWORD` to view responses at `/admin`. Optionally set `ADMIN_PASSWORD_2` for a second login.
 4. Set `NEXT_PUBLIC_SITE_URL` to the final domain so WhatsApp link previews work.
 5. Deploy to Vercel (or any Node host) with those three variables set.
 
