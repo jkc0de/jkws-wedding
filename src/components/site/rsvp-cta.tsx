@@ -8,7 +8,7 @@ export function RsvpCta() {
       id="rsvp"
       eyebrow="Be our guest"
       title="Will you join us?"
-      intro="We would be honoured to have you with us. Kindly respond by 1st December 2026."
+      intro="We would be honoured to have you with us."
       className="bg-white"
     >
       <div className="flex justify-center">

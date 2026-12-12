@@ -71,8 +71,8 @@ export function RsvpForm({ side = "bride" }: { side?: Side }) {
       <CardHeader>
         <CardTitle className="font-serif text-3xl font-light">Will you join us?</CardTitle>
         <CardDescription>
-          Kindly respond by 1st December 2026. Need to change something later? Submit again with
-          the same name and we will update your RSVP.
+          Need to change something later? Submit again with the same name and we will update your
+          RSVP.
         </CardDescription>
       </CardHeader>
       <CardContent>

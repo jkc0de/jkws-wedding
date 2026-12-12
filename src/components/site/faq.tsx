@@ -19,10 +19,6 @@ const faqs = [
     q: "Is there parking at the venue?",
     a: "Yes. There is basement parking at the hotel, and valet parking is available at the main entrance. The St. Regis is also directly connected to KL Sentral, so KTM, LRT, MRT and KLIA Ekspres are all a short covered walk away.",
   },
-  {
-    q: "When should I RSVP by?",
-    a: "Please respond by 1st December 2026 on the RSVP page so we can confirm numbers with the venue.",
-  },
 ];
 
 export function Faq() {
