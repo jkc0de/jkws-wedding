@@ -13,7 +13,7 @@ const GOOGLE_CALENDAR_URL =
   "https://calendar.google.com/calendar/render?action=TEMPLATE" +
   "&text=" + encodeURIComponent("Wong Wai Seun & Jordan Koh's Wedding") +
   "&dates=20270123T100000Z/20270123T150000Z" +
-  "&location=" + encodeURIComponent("The St. Regis Kuala Lumpur, No. 6, Jalan Stesen Sentral 2, 50470 Kuala Lumpur") +
+  "&location=" + encodeURIComponent("The Grand Ballroom, The St. Regis Kuala Lumpur, No. 6, Jalan Stesen Sentral 2, 50470 Kuala Lumpur") +
   "&details=" + encodeURIComponent("Cocktails at 6:00 PM, dinner at 7:00 PM, after party at 10:30 PM. Dress code: Formal Attire.");
 
 export function Details() {
@@ -40,6 +40,7 @@ export function Details() {
           />
 
           <div className="space-y-2">
+            <p className="section-eyebrow">The Grand Ballroom</p>
             <h3 className="font-serif text-3xl font-light sm:text-4xl">
               The St. Regis Kuala Lumpur
             </h3>

@@ -76,6 +76,8 @@ export function Hero({ names }: { names: [string, string] }) {
                 : "text-muted-foreground",
             )}
           >
+            The Grand Ballroom
+            <br />
             The St. Regis Kuala Lumpur
           </p>
 
